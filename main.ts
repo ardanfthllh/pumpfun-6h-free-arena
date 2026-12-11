@@ -3,7 +3,7 @@
 // lives in rider.ts and the SDK shim is the kit's sdk/ts/makefun-bot.ts,
 // vendored byte for byte as vendor/agentfun-bot.ts.
 //
-// Dev-window validation (kit simulator, 24h dev data): net PnL -0.0086 SOL on
+// Dev-window validation (kit simulator, 24h dev data): net PnL -0.0082 SOL on
 // 10 SOL paper capital, 50 fills, 21 distinct coins, 25 round trips, max
 // drawdown 0.11% — far inside the 50% guardrail and above the 20-coin minimum
 // bar. For reference on the same window, the kit's pilot momentum bot scores

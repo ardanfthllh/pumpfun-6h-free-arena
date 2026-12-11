@@ -426,7 +426,9 @@ export function createRiderBot(p: RiderParams = DEFAULT_RIDER_PARAMS): Bot {
           for (const mint of activeMints) {
             if (orders.length >= orderCap || probes.size >= p.maxOpenProbes) break;
             if (rides.has(mint) || probes.has(mint) || pendingMints.has(mint) || state.positions.has(mint)) continue;
-            if (coinsBehind && !fillsBehind && ownCoins.has(mint)) continue;
+            // A probe on a coin already traded adds nothing to the 20-coin
+            // bar, so when coins are what lag the pace, only fresh coins do.
+            if (coinsBehind && ownCoins.has(mint)) continue;
             const curve = state.curves.get(mint);
             if (curve === undefined || curve.complete) continue;
             if (Number(curve.real_quote_reserves) / LAMPORTS_PER_SOL < minRealForProbe * 1.5) continue;

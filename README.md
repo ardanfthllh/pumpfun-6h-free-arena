@@ -27,8 +27,8 @@ Deterministic by construction: no clock, no environment, no unseeded randomness;
 
 A backtest driver kept outside this repo replays the kit's dev dataset through the real bot code with the kit's own simulator port (`tools/sim.ts`). Results on the dev window:
 
-- **Net PnL −0.0086 SOL** (10 SOL paper capital), fills 50, 21 distinct coins, 25 round trips, 2 winning trips, max drawdown 0.11%, 0 rejections, 2 failed txs
-- Without failed txs −0.0084 SOL; at 2x fees −0.0201 SOL
+- **Net PnL −0.0082 SOL** (10 SOL paper capital), fills 50, 21 distinct coins, 25 round trips, 2 winning trips, max drawdown 0.11%, 0 rejections, 2 failed txs
+- Without failed txs −0.0080 SOL; at 2x fees −0.0197 SOL
 - For reference on the same window: the kit's own pilot momentum bot scores about −9.39 SOL, and the equal-weight baseline about −0.02 SOL on only 5 coins (it fills its 5 position slots and holds forever, missing the 20-coin guardrail)
 - **Determinism:** the simulator is deterministic and the bot reads no clock, environment, or randomness, so two runs produce identical orders
 
